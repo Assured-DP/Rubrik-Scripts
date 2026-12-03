@@ -1,0 +1,33 @@
+{
+    "Rubrik": {
+        "Mode": "Cdm",
+        "RscUrl": "https://yourcompany.my.rubrik.com",
+        "CredentialPath": "C:\\AssuredRubrikSql\\rsc-sa.xml",
+        "ClusterUuid": "00000000-0000-0000-0000-000000000000",
+        "ClusterAddress": "rubrik-cluster.yourdomain.local",
+        "SkipCertificateCheck": true
+    },
+    "DatabaseList": {
+        "ServerInstance": "sqlprod01",
+        "Database": "AdminDB",
+        "Query": "SELECT DatabaseName FROM dbo.CopyDownDatabases WHERE IsFlagged = 1 ORDER BY DatabaseName"
+    },
+    "Source": {
+        "Host": "sqlprod01",
+        "Instance": "MSSQLSERVER",
+        "AvailabilityGroup": ""
+    },
+    "Target": {
+        "Host": "devsql01",
+        "Instance": "MSSQLSERVER",
+        "DataPath": "",
+        "LogPath": ""
+    },
+    "Suffix": "_new",
+    "Exclusions": {
+        "Enabled": true,
+        "Patterns": [ "_new$", "_old$" ],
+        "StatePath": "C:\\AssuredRubrikSql\\exclusion-state.json"
+    },
+    "LogPath": "C:\\AssuredRubrikSql\\logs\\copydown.log"
+}
