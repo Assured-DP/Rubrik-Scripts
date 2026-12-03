@@ -5,6 +5,13 @@ Assured Data Protection is a Rubrik as a Service and Disaster Recovery as a Serv
 
 This README acts as a file and function list of the scripts in the repository.
 
+MSSQL/ | SQL Server backup, export and copy-down with Rubrik
+------ | -----
+Filename(s): | MSSQL/AssuredRubrikSql.psm1, MSSQL/Start-AssuredCopyDown.ps1, MSSQL/copydown.config.example.json, MSSQL/Test-AssuredRubrikSql.ps1
+Summary: | PowerShell module with function-specific commands for on-demand SQL backups, exports that never overwrite (optionally left in RESTORING state), availability group seeding, live mounts, and excluding copy-down databases from SLA Domains. Includes a nightly copy-down job.
+Requires: | Windows PowerShell 5.1 or PowerShell 7, the SqlServer module, and an RSC service account
+Notes: | Works through either the Rubrik cluster API or RSC with the same commands. See [MSSQL/README.md](MSSQL/README.md) for setup.
+
 orannfstab.py | Create oranfstab and mtab
 ------ | -----
 Filename: | create_oranfstab.py
